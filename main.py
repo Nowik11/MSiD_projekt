@@ -5,6 +5,7 @@ import os
 from dotenv import load_dotenv
 
 import antColonyOptimization
+from beeColonyOptimization import bee_colony_optimization
 
 def get_distance_matrix(api_key: str, addresses: list[str], batch_size: int = 10) -> list[list[int]]:
 
@@ -71,10 +72,10 @@ def generate_google_maps_links(ordered_addresses: list[str], max_stops: int = 10
         urls.append(url)
 
     return urls
+
 if __name__ == "__main__":
 
     load_dotenv()
-
     API_KEY = os.getenv("GOOGLE_API_KEY")
 
     with open("address_list.txt") as f:
@@ -84,7 +85,8 @@ if __name__ == "__main__":
 
     problem_size = len(address_list)
 
-    aco_result = antColonyOptimization.optimize(problem_size, distance_matrix, run_time=300)
+    #aco_result = antColonyOptimization.optimize(problem_size, distance_matrix, run_time=20)
+    aco_result = bee_colony_optimization(problem_size, distance_matrix, run_time=20)
 
     if aco_result is not None and aco_result.path is not None:
         ordered_addresses = [address_list[i] for i in aco_result.path]
@@ -103,8 +105,3 @@ if __name__ == "__main__":
 
     else:
         print("No solution found")
-
-
-
-
-
