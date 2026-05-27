@@ -21,8 +21,9 @@ def load_matrix(filename):
 
 def get_distance_matrix(api_key: str, addresses: list[str], batch_size: int = 10) -> list[list[int]]:
 
-    if os.path.exists("distance_matrix"):
-        return load_matrix("distance_matrix")
+    cachePath = 'distance_matrix.matrix'
+    if os.path.exists(cachePath):
+        return load_matrix(cachePath)
 
     gmaps = googlemaps.Client(key=api_key)
     num_addresses = len(addresses)
@@ -59,7 +60,7 @@ def get_distance_matrix(api_key: str, addresses: list[str], batch_size: int = 10
             except Exception as e:
                 print(f"Error while reading batch: ({i},{j}): {e}")
 
-    save_matrix("distance_matrix", matrix)
+    save_matrix(cachePath, matrix)
     return matrix
 
 
