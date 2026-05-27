@@ -3,12 +3,6 @@ from __future__ import annotations
 import random
 import time
 
-class Result:
-    def __init__(self, path, distance):
-        self.path = path
-        self.distance = distance
-
-
 # ---------------------------------------------------------------------------
 # Type aliases
 # ---------------------------------------------------------------------------
@@ -252,4 +246,4 @@ def bee_colony_optimization( location_count : int, dist : Distance,
         best_tour, best_length = update_best(
             population, dist, best_tour, best_length)
 
-    return Result(best_tour, best_length)
+    return best_tour, best_length

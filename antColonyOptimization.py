@@ -2,12 +2,6 @@ import random
 import time
 import numpy as np
 
-class Result:
-    def __init__(self, path, distance):
-        self.path = path
-        self.distance = distance
-
-
 def evaluate(solution_vector, distance_matrix):
 
     idx_from = solution_vector
@@ -81,4 +75,4 @@ def optimize(   problem_size, problem,
             idx_to = np.roll(path, -1)
             pheromones[idx_from, idx_to] += q/distance
 
-    return Result(global_best_path, global_best_distance)
+    return global_best_path, global_best_distance
