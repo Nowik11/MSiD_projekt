@@ -57,25 +57,27 @@ def two_opt_improve(tour: Tour, dist: Distance,
 
     return best
 
-def improve(tour: Tour, dist: Distance, index : int):
+def improve(tour: Tour, dist: Distance, max_tries: int = 50):
 
     best_tour, best_distance = tour, tour_length(tour, dist)
 
     return_flag = False
 
-    temp_tour = tour[0:index] + tour[index+1:]
-    for i in range(len(temp_tour)):
-        new_tour = temp_tour[0:i] + [tour[index]] + temp_tour[i:]
-        new_distance = tour_length(new_tour, dist)
-        if new_distance < best_distance:
-            best_tour, best_distance = new_tour, new_distance
-            return_flag = True
+    for i in range(max_tries):
+        index = random.randint(0, len(tour)-1)
+        temp_tour = tour[0:index] + tour[index+1:]
+        for i in range(len(temp_tour)):
+            new_tour = temp_tour[0:i] + [tour[index]] + temp_tour[i:]
+            new_distance = tour_length(new_tour, dist)
+            if new_distance < best_distance:
+                best_tour, best_distance = new_tour, new_distance
+                return_flag = True
 
     return best_tour, return_flag
 
-# ===========================================================================
+
+
 # Phase 1 – Employed bee phase
-# ===========================================================================
 
 def employed_bee_phase(population: list[Tour],
                        trial_counts: list[int],
@@ -95,7 +97,7 @@ def employed_bee_phase2(population: list[Tour],
                        dist: Distance) -> tuple[list[Tour], list[int]]:
 
     for i, tour in enumerate(population):
-        candidate, flag = improve(tour, dist, random.randint(0, len(tour)-1))
+        candidate, flag = improve(tour, dist)
         if flag:
             population[i] = candidate
             trial_counts[i] = 0
@@ -104,9 +106,8 @@ def employed_bee_phase2(population: list[Tour],
     return population, trial_counts
 
 
-# ===========================================================================
+
 # Phase 2 – Onlooker bee phase
-# ===========================================================================
 
 def compute_selection_probs(population: list[Tour],
                             dist: Distance) -> list[float]:
@@ -124,7 +125,7 @@ def roulette_select(probs: list[float]) -> int:
         cumulative += p
         if r <= cumulative:
             return idx
-    return len(probs) - 1  # fallback
+    return len(probs) - 1
 
 
 def onlooker_bee_phase(population: list[Tour],
@@ -146,9 +147,9 @@ def onlooker_bee_phase(population: list[Tour],
     return population, trial_counts
 
 
-# ===========================================================================
+
 # Phase 3 – Scout bee phase
-# ===========================================================================
+
 
 def scout_bee_phase(population: list[Tour],
                     trial_counts: list[int],
@@ -160,6 +161,8 @@ def scout_bee_phase(population: list[Tour],
             population[i] = random_tour(location_count)
             trial_counts[i] = 0
     return population, trial_counts
+
+
 
 
 def update_best(population: list[Tour],

@@ -19,11 +19,14 @@ def load_matrix(filename):
 
     return matrix
 
-def get_distance_matrix(api_key: str, addresses: list[str], batch_size: int = 10) -> list[list[int]]:
+def get_distance_matrix(api_key: str, data_name : str, batch_size: int = 10) -> tuple[list[str], list[list[int]] ]:
 
-    cachePath = 'distance_matrix.matrix'
+    with open('data/' + data_name + '.txt') as f:
+        addresses = f.read().splitlines()
+
+    cachePath = 'distance_matrix/matrix_' + data_name + '.matrix'
     if os.path.exists(cachePath):
-        return load_matrix(cachePath)
+        return addresses, load_matrix(cachePath)
 
     gmaps = googlemaps.Client(key=api_key)
     num_addresses = len(addresses)
@@ -61,7 +64,7 @@ def get_distance_matrix(api_key: str, addresses: list[str], batch_size: int = 10
                 print(f"Error while reading batch: ({i},{j}): {e}")
 
     save_matrix(cachePath, matrix)
-    return matrix
+    return addresses, matrix
 
 
 def generate_google_maps_links(ordered_addresses: list[str], max_stops: int = 10) -> list[str]:

@@ -1,0 +1,50 @@
+ul. Marszałkowska 100, 00-017 Warszawa, Polska
+ul. Floriańska 15, 31-019 Kraków, Polska
+ul. Piotrkowska 104, 90-004 Łódź, Polska
+Rynek 1, 50-116 Wrocław, Polska
+ul. Półwiejska 10, 61-888 Poznań, Polska
+ul. Długa 35, 80-827 Gdańsk, Polska
+ul. Wojska Polskiego 20, 70-470 Szczecin, Polska
+ul. Gdańska 12, 85-006 Bydgoszcz, Polska
+ul. Krakowskie Przedmieście 25, 20-002 Lublin, Polska
+ul. Lipowa 14, 15-424 Białystok, Polska
+ul. Stawowa 5, 40-095 Katowice, Polska
+ul. Świętojańska 40, 81-393 Gdynia, Polska
+Al. Najświętszej Maryi Panny 24, 42-202 Częstochowa, Polska
+ul. Żeromskiego 30, 26-600 Radom, Polska
+ul. Szeroka 22, 87-100 Toruń, Polska
+ul. Modrzejowska 16, 41-200 Sosnowiec, Polska
+Rynek 12, 35-006 Rzeszów, Polska
+ul. Sienkiewicza 35, 25-005 Kielce, Polska
+ul. Zwycięstwa 10, 44-100 Gliwice, Polska
+ul. Prosta 5, 10-028 Olsztyn, Polska
+ul. Wolności 270, 41-800 Zabrze, Polska
+ul. 1 Maja 12, 43-300 Bielsko-Biała, Polska
+ul. Dworcowa 10, 41-902 Bytom, Polska
+ul. Kupiecka 15, 65-058 Zielona Góra, Polska
+Rynek 4, 44-200 Rybnik, Polska
+ul. Piotra Niedurnego 50, 41-709 Ruda Śląska, Polska
+Rynek 11, 45-015 Opole, Polska
+ul. Niepodległości 100, 43-100 Tychy, Polska
+ul. Sikorskiego 20, 66-400 Gorzów Wielkopolski, Polska
+ul. Stary Rynek 25, 82-300 Elbląg, Polska
+ul. Tumska 8, 09-402 Płock, Polska
+ul. Sobieskiego 5, 41-300 Dąbrowa Górnicza, Polska
+ul. Główna 4, 58-309 Wałbrzych, Polska
+ul. Plac Wolności 5, 87-800 Włocławek, Polska
+ul. Wałowa 12, 33-100 Tarnów, Polska
+ul. Wolności 25, 41-500 Chorzów, Polska
+ul. Zwycięstwa 40, 75-011 Koszalin, Polska
+Główny Rynek 10, 62-800 Kalisz, Polska
+ul. Najświętszej Marii Panny 5, 59-220 Legnica, Polska
+Rynek 1, 86-300 Grudziądz, Polska
+ul. Grunwaldzka 50, 43-600 Jaworzno, Polska
+ul. Wojska Polskiego 12, 76-200 Słupsk, Polska
+ul. Mazowiecka 2, 44-335 Jastrzębie-Zdrój, Polska
+Rynek 1, 33-300 Nowy Sącz, Polska
+ul. Konopnickiej 4, 58-500 Jelenia Góra, Polska
+ul. Piłsudskiego 15, 08-110 Siedlce, Polska
+ul. Wiosny Ludów 3, 62-500 Konin, Polska
+ul. Słowackiego 10, 97-300 Piotrków Trybunalski, Polska
+ul. Królowej Jadwigi 15, 88-100 Inowrocław, Polska
+ul. Chłodna 2, 16-400 Suwałki, Polska

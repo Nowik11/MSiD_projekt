@@ -47,4 +47,4 @@ class Tester:
 
     def print_results(self):
         for idx in range(len(self.ant_results)):
-            print( f"In {self.ant_results[idx].run_time} seconds: Ants found: {self.ant_results[idx].distance} | Bee found: {self.bee_results[idx].distance}" )
+            print( f"In {self.ant_results[idx].run_time} seconds: Ants found: {self.ant_results[idx].distance} | Bees found: {self.bee_results[idx].distance}" )
