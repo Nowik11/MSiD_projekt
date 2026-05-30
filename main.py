@@ -11,7 +11,7 @@ if __name__ == "__main__":
 
     load_dotenv()
     API_KEY = os.getenv("GOOGLE_API_KEY")
-
+    '''
     #--------------------------------------------------------------#
     #--Test dataset size with constant runtime on both algorithms--#
     #--------------------------------------------------------------#
@@ -50,9 +50,10 @@ if __name__ == "__main__":
     tester = Tester(filename="data_50", API_KEY=API_KEY)
     tester.test_limit(run_time=10, number_of_reps=10)
     plotter.generate_plot_one("BCO", tester.bee_results, "Zależność działania BCO od limitu prób ulepszenia rozwiązania", "Limit", "Dystans [km]")
+    '''
 
     # ----------------------------#
     # --Show route on small data--#
     # ----------------------------#
-    tester = Tester(filename="data_8", API_KEY=API_KEY)
-    tester.run_test(run_time=10, verbose=True)
+    tester = Tester(filename="data_50", API_KEY=API_KEY)
+    tester.run_test(run_time=30, verbose=True)

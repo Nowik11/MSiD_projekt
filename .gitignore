@@ -1,6 +1,7 @@
 .env
 .venv
 .idea/
+.idea
 *.matrix
 *.csv
 plots/*.png

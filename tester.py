@@ -47,11 +47,11 @@ class Tester:
         self.bee_results = defaultdict(list)
 
     def run_test(self, run_time, verbose=False):
-        path, distance = optimize( len(self.addresses), self.distance_matrix, run_time=run_time )
+        '''path, distance = optimize( len(self.addresses), self.distance_matrix, run_time=run_time )
         self.ant_results[len(self.addresses)].append( Result(path, distance, run_time) )
 
         if verbose:
-            self.print_solution(path, distance)
+            self.print_solution(path, distance)'''
 
         path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix, run_time=run_time )
         self.bee_results[len(self.addresses)].append( Result(path, distance, run_time) )
