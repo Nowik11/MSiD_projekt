@@ -1,6 +1,8 @@
 .env
 .venv
-.idea
+.idea/
 *.matrix
 *.csv
 plots/*.png
+__pycache__/
+*.pyc
