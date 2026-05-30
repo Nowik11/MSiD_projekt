@@ -61,7 +61,7 @@ def generate_plot_both(ant_results, bee_results, plot_title, plot_x, plot_y):
     plt.figure(figsize=(10, 6))
     plt.plot(sizes, ant_values_avg, marker='o', label='ACO Średnia')
     plt.plot(sizes, bee_values_avg, marker='o', label='BCO Średnia')
-    plt.plot(sizes, ant_values_best, marker='o', label='ACO Najelepszy')
+    plt.plot(sizes, ant_values_best, marker='o', label='ACO Najlepszy')
     plt.plot(sizes, bee_values_best, marker='o', label='BCO Najlepszy')
 
     plt.xlabel(plot_x)

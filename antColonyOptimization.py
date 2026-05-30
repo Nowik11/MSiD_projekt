@@ -1,3 +1,4 @@
+import pprint
 import random
 import time
 import numpy as np
@@ -9,15 +10,19 @@ def evaluate(solution_vector, distance_matrix):
     return np.sum(distance_matrix[idx_from, idx_to])
 
 def optimize(   problem_size, problem,
-                n_ants = 10,
+                n_ants = 32,
                 run_time = 50,
-                alpha = 1,
-                beta = 2,
-                evaporation = 0.5,
-                q= 100):
+                alpha = 2,
+                beta = 1,
+                evaporation = 0.3,
+                q= None ):
 
     # problem initialization
     problem = np.array(problem, dtype = float)
+
+    if q is None:
+        q = np.max(problem)
+
     np.fill_diagonal(problem, np.inf)
     problem[problem == 0] = 1e-10
     pheromones = np.ones((problem_size, problem_size))
