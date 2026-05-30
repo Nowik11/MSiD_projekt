@@ -1,9 +1,10 @@
 import os
+import pprint
 
 from dotenv import load_dotenv
-from google import get_distance_matrix
-from tester import Tester
-from beeColonyOptimization import bee_colony_optimization
+from tester import Tester, dataset_size_test
+import plotter
+
 
 
 if __name__ == "__main__":
@@ -11,12 +12,41 @@ if __name__ == "__main__":
     load_dotenv()
     API_KEY = os.getenv("GOOGLE_API_KEY")
 
-    address_list, distance_matrix = get_distance_matrix(API_KEY, 'data_50')
+    #--------------------------------------------------------------#
+    #--Test dataset size with constant runtime on both algorithms--#
+    #--------------------------------------------------------------#
 
-    #bee_colony_optimization(len(address_list), distance_matrix, run_time=5)
+    size_test_ants, size_test_bees = dataset_size_test(run_time = 2, API_KEY = API_KEY,number_of_reps=10)
+    plotter.generate_plot_both(size_test_ants, size_test_bees, "Different dataset sizes", "Number of addresses","Distance [km]")
 
-    tester1 = Tester(address_list, distance_matrix)
-    tester1.run_test(run_time = 30, verbose = True)
-    #tester1.run_test(run_time=20)
-    #tester1.run_test(run_time=30)
-    tester1.print_results()
+    #----------------------------------------#
+    #--Test impact of number of ants on ACO--#
+    #----------------------------------------#
+
+    tester= Tester(filename="data_50", API_KEY=API_KEY)
+    tester.test_number_of_ants(run_time=10, number_of_reps=10)
+    plotter.generate_plot_one("ACO", tester.ant_results, "Number of ants", "Number of ants", "Distance [km]"),
+
+    #-------------------------------------------#
+    #--Test impact of evaporation rates on ACO--#
+    #-------------------------------------------#
+
+    tester = Tester(filename="data_50", API_KEY=API_KEY)
+    tester.test_evaporation_rates(run_time=10)
+    plotter.generate_plot_one("ACO", tester.ant_results, "Evaporation rates", "Evaporation rate", "Distance [km]")
+
+    #------------------------------------#
+    #--Test impact of bee counts on BCO--#
+    #------------------------------------#
+
+    tester = Tester(filename="data_50", API_KEY=API_KEY)
+    tester.test_bee_count(run_time=10, number_of_reps=10)
+    plotter.generate_plot_one("BCO", tester.bee_results, "Number of bees", "Number of bees", "Distance [km]")
+
+    # --------------------------------#
+    # --Test impact of limits on BCO--#
+    # --------------------------------#
+
+    tester = Tester(filename="data_50", API_KEY=API_KEY)
+    tester.test_limit(run_time=10, number_of_reps=10)
+    plotter.generate_plot_one("BCO", tester.bee_results, "Limits", "Limit", "Distance [km]")

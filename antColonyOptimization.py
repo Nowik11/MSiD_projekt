@@ -25,6 +25,7 @@ def optimize(   problem_size, problem,
     global_best_distance = float("inf")
     global_best_path = None
     start_time = time.time()
+
     while (time.time() - start_time) < run_time:
 
         all_paths = np.zeros((n_ants, problem_size), dtype=int)
