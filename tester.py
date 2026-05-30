@@ -62,7 +62,7 @@ class Tester:
 
     def test_number_of_ants(self, run_time, numbers_of_ants=None, number_of_reps=10):
         if numbers_of_ants is None:
-            numbers_of_ants = [2, 4, 8, 16, 32, 64]
+            numbers_of_ants = [2, 4, 8, 16, 32, 64,128]
 
         for number in numbers_of_ants:
             print(f"Testing {number} ants")
@@ -81,7 +81,7 @@ class Tester:
 
     def test_bee_count(self, run_time, bee_counts=None, number_of_reps=10):
         if bee_counts is None:
-            bee_counts = [2, 4, 8, 16, 32, 64]
+            bee_counts = [30,60,90,120,150,180,210]
 
         for number in bee_counts:
             print(f"Testing {number} bees")
@@ -89,14 +89,7 @@ class Tester:
                 path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix ,run_time=run_time, bee_count=number )
                 self.bee_results[number].append( Result(path, distance, run_time))
 
-    def test_limit(self, run_time, bee_limits=None, number_of_reps=10):
-        if bee_limits is None:
-            bee_limits = [5,10,15,20,25,30,35,40,45,50]
-        for limit in bee_limits:
-            print(f"Testing {limit} limit")
-            for i in range(number_of_reps):
-                path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix ,run_time=run_time, limit=limit )
-                self.bee_results[limit].append(Result(path, distance, run_time))
+
 
     def print_solution(self, path, distance):
         if distance is not None and path is not None:
