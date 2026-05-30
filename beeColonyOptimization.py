@@ -2,185 +2,130 @@ from __future__ import annotations
 
 import random
 import time
+from pprint import pprint
+
+import numpy as np
 
 
-Tour = list[int]  # ordered list of city indices
-Distance = list[list[float]]  # symmetric distance matrix
+def evaluate(solution, distance_matrix) -> float:
+
+    idx_from = solution
+    idx_to = np.roll(solution, -1)
+    return np.sum(distance_matrix[idx_from, idx_to])
 
 
-def tour_length(tour: Tour, dist: Distance) -> float:
-    total = sum(dist[tour[i]][tour[i + 1]] for i in range(len(tour) - 1))
-    total += dist[tour[-1]][tour[0]]  # return to start
-    return total
+def initialize_population(bee_count: int, location_count: int ):
 
-
-def tour_fitness(tour: Tour, dist: Distance) -> float:
-    return 1.0 / tour_length(tour, dist)
-
-
-def random_tour(n: int) -> Tour:
-
-    tour = list(range(n))
-    random.shuffle(tour)
-    return tour
-
-def initialize_population(bee_count: int, location_count: int ) -> list[Tour]:
-
-    population: list[Tour] = []
-
-    for _ in range(bee_count):
-        population.append(random_tour(location_count))
-
+    population = np.array([np.random.permutation(location_count) for _ in range(bee_count)])
     return population
 
 
+def two_opt_improve(solution, dist, attempts=30):
+    best = solution.copy()
+    best_length = evaluate(best, dist)
 
+    did_improve = False
 
-def two_opt_swap(tour: Tour, i: int, k: int) -> Tour:
-    return tour[:i + 1] + tour[i + 1:k + 1][::-1] + tour[k + 1:]
+    for _ in range(attempts):
+        i, j = np.random.choice(len(best), size=2, replace=False)
+        if i > j:
+            i, j = j, i
 
+        candidate = best.copy()
+        candidate[i:j + 1] = best[i:j + 1][::-1]  # reverse the segment
 
-def two_opt_improve(tour: Tour, dist: Distance,
-                    max_tries: int = 50) -> Tour:
-
-    n = len(tour)
-    best = tour[:]
-    best_len = tour_length(best, dist)
-
-    for _ in range(max_tries):
-        i, k = sorted(random.sample(range(n), 2))
-        candidate = two_opt_swap(best, i, k)
-        cand_len = tour_length(candidate, dist)
-        if cand_len < best_len:
+        candidate_length = evaluate(candidate, dist)
+        if candidate_length < best_length:
+            did_improve = True
             best = candidate
-            best_len = cand_len
+            best_length = candidate_length
 
-    return best
+    return did_improve, best
 
-def improve(tour: Tour, dist: Distance, max_tries: int = 50):
+def insertion_improve(solution, dist):
+    best = solution.copy()
+    best_length = evaluate(best, dist)
 
-    best_tour, best_distance = tour, tour_length(tour, dist)
+    pick = np.random.randint(len(solution))
+    value = best[pick]
 
-    return_flag = False
+    did_improve = False
 
-    for i in range(max_tries):
-        index = random.randint(0, len(tour)-1)
-        temp_tour = tour[0:index] + tour[index+1:]
-        for i in range(len(temp_tour)):
-            new_tour = temp_tour[0:i] + [tour[index]] + temp_tour[i:]
-            new_distance = tour_length(new_tour, dist)
-            if new_distance < best_distance:
-                best_tour, best_distance = new_tour, new_distance
-                return_flag = True
+    # Pre-build the array with the picked element removed
+    remaining = np.delete(best, pick)
 
-    return best_tour, return_flag
+    for insert_at in range(len(solution)):
+        if insert_at == pick:
+            continue
 
+        candidate = np.empty_like(best)
+        candidate[:insert_at] = remaining[:insert_at]
+        candidate[insert_at] = value
+        candidate[insert_at+1:] = remaining[insert_at:]
 
+        candidate_length = evaluate(candidate, dist)
+        if candidate_length < best_length:
+            did_improve = True
+            best = candidate
+            best_length = candidate_length
+
+    return best, did_improve
 
 # Phase 1 – Employed bee phase
 
-def employed_bee_phase(population: list[Tour],
-                       trial_counts: list[int],
-                       dist: Distance) -> tuple[list[Tour], list[int]]:
+def employed_bee_phase(population, trial_counts, dist):
 
-    for i, tour in enumerate(population):
-        candidate = two_opt_improve(tour, dist)
-        if tour_length(candidate, dist) < tour_length(tour, dist):
-            population[i] = candidate
-            trial_counts[i] = 0
-        else:
-            trial_counts[i] += 1
-    return population, trial_counts
-
-def employed_bee_phase2(population: list[Tour],
-                       trial_counts: list[int],
-                       dist: Distance) -> tuple[list[Tour], list[int]]:
-
-    for i, tour in enumerate(population):
-        candidate, flag = improve(tour, dist)
+    for i, solution in enumerate(population):
+        population[i], flag = insertion_improve(solution, dist)
         if flag:
-            population[i] = candidate
             trial_counts[i] = 0
         else:
             trial_counts[i] += 1
-    return population, trial_counts
 
 
 
 # Phase 2 – Onlooker bee phase
 
-def compute_selection_probs(population: list[Tour],
-                            dist: Distance) -> list[float]:
-
-    fitnesses = [tour_fitness(t, dist) for t in population]
-    total = sum(fitnesses)
-    return [f / total for f in fitnesses]
-
-
-def roulette_select(probs: list[float]) -> int:
-
-    r = random.random()
-    cumulative = 0.0
-    for idx, p in enumerate(probs):
-        cumulative += p
-        if r <= cumulative:
-            return idx
-    return len(probs) - 1
-
-
-def onlooker_bee_phase(population: list[Tour],
-                       trial_counts: list[int],
-                       dist: Distance) -> tuple[list[Tour], list[int]]:
+def onlooker_bee_phase(population, trial_counts, dist):
 
     bee_count = len(population)
-    probs = compute_selection_probs(population, dist)
+
+    population_lengths = np.array( [ evaluate(population[i],dist ) for i in range(bee_count) ])
+    ranks = np.argsort(np.argsort( population_lengths) )
+    ranks += 1
+    probabilities = ranks / ranks.sum()
 
     for _ in range(bee_count):
-        idx = roulette_select(probs)
-        candidate = two_opt_improve(population[idx], dist)
-        if tour_length(candidate, dist) < tour_length(population[idx], dist):
-            population[idx] = candidate
+        idx = np.random.choice(np.arange(bee_count), p=probabilities)
+        flag, population[idx] = two_opt_improve(population[idx], dist)
+        if flag:
             trial_counts[idx] = 0
         else:
             trial_counts[idx] += 1
-
-    return population, trial_counts
 
 
 
 # Phase 3 – Scout bee phase
 
-
-def scout_bee_phase(population: list[Tour],
-                    trial_counts: list[int],
+def scout_bee_phase(population,
+                    trial_counts,
                     limit: int,
-                    location_count: int) -> tuple[list[Tour], list[int]]:
+                    location_count: int):
 
-    for i in range(len(population)):
-        if trial_counts[i] > limit:
-            population[i] = random_tour(location_count)
-            trial_counts[i] = 0
-    return population, trial_counts
+    if np.sum(trial_counts > limit) == 0:
+        return
+    population[trial_counts > limit] = [np.random.permutation(location_count) for _ in range(np.sum(trial_counts > limit))]
 
 
 
+def best_in_population(population,
+                dist):
 
-def update_best(population: list[Tour],
-                dist: Distance,
-                best_tour: Tour,
-                best_length: float) -> tuple[Tour, float]:
-
-    for tour in population:
-        length = tour_length(tour, dist)
-        if length < best_length:
-            best_tour = tour[:]
-            best_length = length
-    return best_tour, best_length
+    return max( [ (solution, evaluate(solution, dist)) for solution in population], key=lambda x: x[1] )
 
 
 
-
-def bee_colony_optimization( location_count : int, dist : Distance,
+def bee_colony_optimization( location_count : int, dist : list[list[int]],
         bee_count: int = 30,
         limit: int = None,
         run_time: int = 50):
@@ -192,11 +137,13 @@ def bee_colony_optimization( location_count : int, dist : Distance,
     if limit is None:
         limit = bee_count * location_count // 2
 
+    distance_matrix = np.array(dist, dtype=int)
+
     # --- Initialisation ---------------------------------------------------
     population = initialize_population(bee_count, location_count)
-    trial_counts = [0] * bee_count
+    trial_counts = np.zeros(bee_count, dtype=int)
 
-    best_tour, best_length = update_best(population, dist, None, float("inf"))
+    best_tour, best_length = best_in_population(population, distance_matrix)
 
     start_time = time.time()
 
@@ -204,19 +151,17 @@ def bee_colony_optimization( location_count : int, dist : Distance,
     while (time.time() - start_time) < run_time:
 
         # Phase 1 – employed bees exploit their sources
-        population, trial_counts = employed_bee_phase2(
-            population, trial_counts, dist)
+        employed_bee_phase( population, trial_counts, distance_matrix)
 
         # Phase 2 – onlooker bees choose & improve promising sources
-        population, trial_counts = onlooker_bee_phase(
-            population, trial_counts, dist)
+        onlooker_bee_phase( population, trial_counts, distance_matrix)
 
         # Phase 3 – scout bees replace exhausted sources
-        population, trial_counts = scout_bee_phase(
-            population, trial_counts, limit, location_count)
+        scout_bee_phase( population, trial_counts, limit, location_count)
 
         # Track global best
-        best_tour, best_length = update_best(
-            population, dist, best_tour, best_length)
+        candidate = best_in_population(population, distance_matrix)
+        if candidate[1] < best_length:
+            best_tour, best_length = candidate
 
     return best_tour, best_length

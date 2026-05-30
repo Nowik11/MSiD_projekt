@@ -1,0 +1,100 @@
+ul. Marszałkowska 100, 00-017 Warszawa, Polska
+ul. Floriańska 15, 31-019 Kraków, Polska
+ul. Piotrkowska 104, 90-004 Łódź, Polska
+Rynek 1, 50-116 Wrocław, Polska
+ul. Półwiejska 10, 61-888 Poznań, Polska
+ul. Długa 35, 80-827 Gdańsk, Polska
+ul. Wojska Polskiego 20, 70-470 Szczecin, Polska
+ul. Gdańska 12, 85-006 Bydgoszcz, Polska
+ul. Krakowskie Przedmieście 25, 20-002 Lublin, Polska
+ul. Lipowa 14, 15-424 Białystok, Polska
+ul. Stawowa 5, 40-095 Katowice, Polska
+ul. Świętojańska 40, 81-393 Gdynia, Polska
+Al. Najświętszej Maryi Panny 24, 42-202 Częstochowa, Polska
+ul. Żeromskiego 30, 26-600 Radom, Polska
+ul. Szeroka 22, 87-100 Toruń, Polska
+ul. Modrzejowska 16, 41-200 Sosnowiec, Polska
+Rynek 12, 35-006 Rzeszów, Polska
+ul. Sienkiewicza 35, 25-005 Kielce, Polska
+ul. Zwycięstwa 10, 44-100 Gliwice, Polska
+ul. Prosta 5, 10-028 Olsztyn, Polska
+ul. Wolności 270, 41-800 Zabrze, Polska
+ul. 1 Maja 12, 43-300 Bielsko-Biała, Polska
+ul. Dworcowa 10, 41-902 Bytom, Polska
+ul. Kupiecka 15, 65-058 Zielona Góra, Polska
+Rynek 4, 44-200 Rybnik, Polska
+ul. Piotra Niedurnego 50, 41-709 Ruda Śląska, Polska
+Rynek 11, 45-015 Opole, Polska
+ul. Niepodległości 100, 43-100 Tychy, Polska
+ul. Sikorskiego 20, 66-400 Gorzów Wielkopolski, Polska
+ul. Stary Rynek 25, 82-300 Elbląg, Polska
+ul. Tumska 8, 09-402 Płock, Polska
+ul. Sobieskiego 5, 41-300 Dąbrowa Górnicza, Polska
+ul. Główna 4, 58-309 Wałbrzych, Polska
+ul. Plac Wolności 5, 87-800 Włocławek, Polska
+ul. Wałowa 12, 33-100 Tarnów, Polska
+ul. Wolności 25, 41-500 Chorzów, Polska
+ul. Zwycięstwa 40, 75-011 Koszalin, Polska
+Główny Rynek 10, 62-800 Kalisz, Polska
+ul. Najświętszej Marii Panny 5, 59-220 Legnica, Polska
+Rynek 1, 86-300 Grudziądz, Polska
+ul. Grunwaldzka 50, 43-600 Jaworzno, Polska
+ul. Wojska Polskiego 12, 76-200 Słupsk, Polska
+ul. Mazowiecka 2, 44-335 Jastrzębie-Zdrój, Polska
+Rynek 1, 33-300 Nowy Sącz, Polska
+ul. Konopnickiej 4, 58-500 Jelenia Góra, Polska
+ul. Piłsudskiego 15, 08-110 Siedlce, Polska
+ul. Wiosny Ludów 3, 62-500 Konin, Polska
+ul. Słowackiego 10, 97-300 Piotrków Trybunalski, Polska
+ul. Królowej Jadwigi 15, 88-100 Inowrocław, Polska
+ul. Chłodna 2, 16-400 Suwałki, Polska
+ul. Rynek 1, 27-400 Ostrowiec Świętokrzyski, Polska
+ul. Chrobrego 10, 62-200 Gniezno, Polska
+ul. Rynek 10, 67-200 Głogów, Polska
+ul. Jana Pawła II 1, 41-100 Siemianowice Śląskie, Polska
+ul. Zamkowa 5, 95-200 Pabianice, Polska
+ul. Rynek 1, 64-100 Leszno, Polska
+ul. Rynek Wielki 13, 22-400 Zamość, Polska
+ul. Stary Rynek 14, 18-400 Łomża, Polska
+ul. Rynek 1, 44-240 Żory, Polska
+ul. Kraszewskiego 14, 05-800 Pruszków, Polska
+ul. Wojska Polskiego 48, 19-300 Ełk, Polska
+ul. Plac Kościuszki 18, 97-200 Tomaszów Mazowiecki, Polska
+ul. Lubelska 65, 22-100 Chełm, Polska
+ul. Rynek 1, 39-300 Mielec, Polska
+ul. Grzegorza Piramowicza 32, 47-200 Kędzierzyn-Koźle, Polska
+ul. Wolności 4, 37-450 Stalowa Wola, Polska
+ul. Plac Piłsudskiego 1, 83-110 Tczew, Polska
+ul. Plac Wolności 10, 21-500 Biała Podlaska, Polska
+ul. Kościuszki 15, 97-400 Bełchatów, Polska
+ul. Rynek 1, 58-100 Świdnica, Polska
+ul. 11 Listopada 20, 42-500 Będzin, Polska
+ul. Plac Kilińskiego 7, 95-100 Zgierz, Polska
+ul. Bytomska 84, 41-940 Piekary Śląskie, Polska
+ul. Stefana Batorego 6, 47-400 Racibórz, Polska
+ul. marsz. Józefa Piłsudskiego 41, 05-120 Legionowo, Polska
+ul. Plac gen. Józefa Bema 1, 07-410 Ostrołęka, Polska
+ul. Katowicka 54, 41-600 Świętochłowice, Polska
+ul. Leśna 2, 42-400 Zawiercie, Polska
+ul. Rynek 1, 96-100 Skierniewice, Polska
+ul. Rynek 5, 44-300 Wodzisław Śląski, Polska
+ul. Radomska 45, 27-200 Starachowice, Polska
+ul. Lubelska 5, 24-100 Puławy, Polska
+ul. Kościuszki 1, 39-400 Tarnobrzeg, Polska
+ul. Armii Krajowej 12, 78-100 Kołobrzeg, Polska
+ul. Rynek 1, 38-400 Krosno, Polska
+ul. Tysiąclecia 5, 97-500 Radomsko, Polska
+ul. Rynek 1, 39-200 Dębica, Polska
+ul. Sikorskiego 18, 26-110 Skarżysko-Kamienna, Polska
+ul. Plac Jana Pawła II 6, 06-400 Ciechanów, Polska
+ul. Plac Piłsudskiego 18, 99-300 Kutno, Polska
+ul. Kolejowa 15, 48-300 Nysa, Polska
+ul. Złota 7, 98-220 Zduńska Wola, Polska
+ul. Rynek 1, 98-200 Sieradz, Polska
+ul. Wojska Polskiego 1, 72-600 Świnoujście, Polska
+ul. Plac Jana Pawła II 1, 96-300 Żyrardów, Polska
+ul. Plac Wolności 13, 78-400 Szczecinek, Polska
+ul. Stary Rynek 1, 89-600 Chojnice, Polska
+ul. Moniuszki 3, 67-100 Nowa Sól, Polska
+ul. Rynek 1, 32-600 Oświęcim, Polska
+ul. Rynek 1, 37-500 Jarosław, Polska

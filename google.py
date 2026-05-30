@@ -14,7 +14,7 @@ def load_matrix(filename):
 
     with open(filename, "r") as f:
         for line in f:
-            row = list(map(float, line.split()))
+            row = list(map(int, line.split()))
             matrix.append(row)
 
     return matrix
