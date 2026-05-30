@@ -16,7 +16,7 @@ if __name__ == "__main__":
     #--Test dataset size with constant runtime on both algorithms--#
     #--------------------------------------------------------------#
 
-    size_test_ants, size_test_bees = dataset_size_test(run_time = 2, API_KEY = API_KEY,number_of_reps=10)
+    size_test_ants, size_test_bees = dataset_size_test(run_time = 10, API_KEY = API_KEY,number_of_reps=10)
     plotter.generate_plot_both(size_test_ants, size_test_bees, "Different dataset sizes", "Number of addresses","Distance [km]")
 
     #----------------------------------------#
@@ -50,3 +50,9 @@ if __name__ == "__main__":
     tester = Tester(filename="data_50", API_KEY=API_KEY)
     tester.test_limit(run_time=10, number_of_reps=10)
     plotter.generate_plot_one("BCO", tester.bee_results, "Limits", "Limit", "Distance [km]")
+
+    # ----------------------------#
+    # --Show route on small data--#
+    # ----------------------------#
+    tester = Tester(filename="data_8", API_KEY=API_KEY)
+    tester.run_test(run_time=10, verbose=True)

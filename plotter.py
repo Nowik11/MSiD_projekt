@@ -2,10 +2,10 @@ import csv
 
 import matplotlib.pyplot as plt
 
-def write_to_csv(plot_title,algorithm, sizes, bests, means):
+def write_to_csv(plot_title,algorithm, sizes, bests, means, name_of_results):
     with open("csv_files/" + plot_title+"_"+algorithm+".csv", mode='w', newline='') as csvfile:
         writer = csv.writer(csvfile, delimiter=';')
-        writer.writerow(['Rozmiar', 'Algorytm', 'Najlepszy wynik','Średni wynik'])
+        writer.writerow([name_of_results, 'Algorytm', 'Najlepszy wynik','Średni wynik'])
         for i, size in enumerate(sizes):
             writer.writerow([size, algorithm,bests[i], means[i]])
 
@@ -19,7 +19,7 @@ def generate_plot_one(algorithm, results_, plot_title,plot_x, plot_y):
     values_avg = [means[size] for size in sizes]
     values_best = [bests[size] for size in sizes]
 
-    write_to_csv(plot_title, algorithm, sizes, values_best, values_avg)
+    write_to_csv(plot_title, algorithm, sizes, values_best, values_avg,plot_x)
 
     plt.figure(figsize=(10, 6))
     plt.plot(sizes, values_avg, marker='o', label= algorithm + ' Średnia')
@@ -55,8 +55,8 @@ def generate_plot_both(ant_results, bee_results, plot_title, plot_x, plot_y):
     ant_values_best = [ant_bests[size] for size in sizes]
     bee_values_best = [bee_bests[size] for size in sizes]
 
-    write_to_csv(plot_title, 'ACO', sizes, ant_values_best, ant_values_avg)
-    write_to_csv(plot_title, 'BCO', sizes, bee_values_best, bee_values_avg)
+    write_to_csv(plot_title, 'ACO', sizes, ant_values_best, ant_values_avg,"Rozmiar")
+    write_to_csv(plot_title, 'BCO', sizes, bee_values_best, bee_values_avg, "Rozmiar")
 
     plt.figure(figsize=(10, 6))
     plt.plot(sizes, ant_values_avg, marker='o', label='ACO Średnia')

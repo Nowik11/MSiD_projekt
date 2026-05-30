@@ -96,7 +96,7 @@ class Tester:
             print(f"Testing {limit} limit")
             for i in range(number_of_reps):
                 path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix ,run_time=run_time, limit=limit )
-                self.bee_results[limit].append( Result(path, distance, run_time))
+                self.bee_results[limit].append(Result(path, distance, run_time))
 
     def print_solution(self, path, distance):
         if distance is not None and path is not None:
