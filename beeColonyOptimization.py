@@ -81,8 +81,8 @@ def best_in_population(population, dist):
 
 
 def bee_colony_optimization( location_count : int, dist : list[list[int]],
-        bee_count: int = 100,
-        scout_count: int = 20,
+        bee_count: int = 200,
+        scout_count: int = 15,
         run_time: int = 50,
         two_opt_attempts: int = 10):
 

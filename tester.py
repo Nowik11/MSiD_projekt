@@ -22,10 +22,10 @@ def dataset_size_test(run_time, API_KEY, number_of_reps = 10):
             address_list, matrix = get_distance_matrix(API_KEY, file.split(".txt")[0])
             print("Started test for dataset: " + file.split(".txt")[0])
             for _ in range(number_of_reps):
-                path, distance = optimize( len(address_list), matrix, run_time=run_time )
+                path, distance = optimize( len(address_list), matrix, run_time=run_time, n_ants=64, evaporation=0.1 )
                 ant_results[len(address_list)].append( Result(path, distance, run_time) )
 
-                path, distance = bee_colony_optimization( len(address_list), matrix ,run_time=run_time )
+                path, distance = bee_colony_optimization( len(address_list), matrix ,run_time=run_time, bee_count = 200, scout_count=15, two_opt_attempts= 10 )
                 bee_results[len(address_list)].append( Result(path, distance, run_time) )
 
     return ant_results, bee_results
@@ -81,12 +81,33 @@ class Tester:
 
     def test_bee_count(self, run_time, bee_counts=None, number_of_reps=10):
         if bee_counts is None:
-            bee_counts = [30,60,90,120,150,180,210]
+            #bee_counts = [30,60,90,120,150,180,210]
+            bee_counts = [150, 200, 250, 300, 350, 400]
 
         for number in bee_counts:
             print(f"Testing {number} bees")
             for i in range(number_of_reps):
-                path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix ,run_time=run_time, bee_count=number )
+                path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix ,run_time=run_time, bee_count=number, scout_count=20, two_opt_attempts= 10 )
+                self.bee_results[number].append( Result(path, distance, run_time))
+
+    def test_scout_count(self, run_time, scout_counts=None, number_of_reps=5):
+        if scout_counts is None:
+            scout_counts = [5,10,15,20,25]
+
+        for number in scout_counts:
+            print(f"Testing {number} scouts")
+            for i in range(number_of_reps):
+                path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix ,run_time=run_time, bee_count = 200, scout_count=number, two_opt_attempts= 10 )
+                self.bee_results[number].append( Result(path, distance, run_time))
+
+    def test_opt_attempts(self, run_time, opt_attempts=None, number_of_reps=5):
+        if opt_attempts is None:
+            opt_attempts = [5,10,15,20,25,30]
+
+        for number in opt_attempts:
+            print(f"Testing {number} opt_attempts")
+            for i in range(number_of_reps):
+                path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix ,run_time=run_time, bee_count = 200, scout_count=15, two_opt_attempts= number )
                 self.bee_results[number].append( Result(path, distance, run_time))
 
 
