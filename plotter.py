@@ -1,6 +1,7 @@
 import csv
 
 import matplotlib.pyplot as plt
+from pprint import pprint
 
 def write_to_csv(plot_title,algorithm, sizes, bests, means, name_of_results):
     with open("csv_files/" + plot_title+"_"+algorithm+".csv", mode='w', newline='') as csvfile:
@@ -41,12 +42,12 @@ def generate_plot_one(algorithm, results_, plot_title,plot_x, plot_y):
         plt.close()
 
 def generate_plot_both(ant_results, bee_results, plot_title, plot_x, plot_y):
-
     ant_means = {size: sum(result.distance for result in results) / (1000*len(results)) for size, results in ant_results.items()}
     bee_means = {size: sum(result.distance for result in results) / (1000*len(results)) for size, results in bee_results.items()}
 
     ant_bests = {size: min(result.distance for result in results) / 1000 for size, results in ant_results.items()}
     bee_bests = {size: min(result.distance for result in results) / 1000 for size, results in bee_results.items()}
+
 
     sizes = sorted(ant_means.keys())
     ant_values_avg = [ant_means[size] for size in sizes]

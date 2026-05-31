@@ -20,8 +20,8 @@ def dataset_size_test(run_time, API_KEY, number_of_reps = 10):
 
         if file.endswith(".txt"):
             address_list, matrix = get_distance_matrix(API_KEY, file.split(".txt")[0])
-            print("Started test for dataset: " + file.split(".txt")[0])
-            for _ in range(number_of_reps):
+            for i in range(number_of_reps):
+
                 path, distance = optimize( len(address_list), matrix, run_time=run_time, n_ants=64, evaporation=0.1 )
                 ant_results[len(address_list)].append( Result(path, distance, run_time) )
 
@@ -47,14 +47,16 @@ class Tester:
         self.bee_results = defaultdict(list)
 
     def run_test(self, run_time, verbose=False):
-        '''path, distance = optimize( len(self.addresses), self.distance_matrix, run_time=run_time )
+        path, distance = optimize( len(self.addresses), self.distance_matrix, run_time=run_time )
         self.ant_results[len(self.addresses)].append( Result(path, distance, run_time) )
 
         if verbose:
-            self.print_solution(path, distance)'''
+            self.print_solution(path, distance)
 
-        path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix, run_time=run_time )
+        path, distance = bee_colony_optimization( len(self.addresses), self.distance_matrix, run_time=run_time, bee_count=200, scout_count=15, two_opt_attempts= 10 )
         self.bee_results[len(self.addresses)].append( Result(path, distance, run_time) )
+
+        print( distance )
 
         if verbose:
             self.print_solution(path, distance)
@@ -81,8 +83,7 @@ class Tester:
 
     def test_bee_count(self, run_time, bee_counts=None, number_of_reps=10):
         if bee_counts is None:
-            #bee_counts = [30,60,90,120,150,180,210]
-            bee_counts = [150, 200, 250, 300, 350, 400]
+            bee_counts = [30,60,90,120,150,180,210]
 
         for number in bee_counts:
             print(f"Testing {number} bees")
@@ -127,8 +128,3 @@ class Tester:
             links = generate_google_maps_links(ordered_addresses)
             for idx, link in enumerate(links, start=1):
                 print(f"route {idx}: {link}")
-
-
-    def print_results(self):
-        for idx in range(len(self.ant_results)):
-            print( f"In {self.ant_results[idx].run_time} seconds: Ants found: {self.ant_results[idx].distance} | Bees found: {self.bee_results[idx].distance}" )
